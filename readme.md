@@ -12,7 +12,7 @@ I created this portfolio to showcase my projects, technical skills, and professi
 
 ## 🌐 Live Portfolio
 
-[Visit my portfolio] https://esther-anne-portfolio.onrender.com/
+[Visit my portfolio] https://esther-anne-portfolio.netlify.app/
 
 
 ## Technologies Used
