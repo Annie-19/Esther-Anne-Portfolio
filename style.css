@@ -859,3 +859,86 @@ textarea:focus-visible {
         height: 70vh;
     }
 }
+
+
+/* ===== MIDNIGHT TEAL - paste at the very bottom of style.css ===== */
+
+:root {
+    --bg: #0b1220;
+    --bg-soft: #101a2c;
+    --surface: #141f33;
+    --surface-solid: #141f33;
+    --surface-hover: #1b2942;
+    --purple: #2dd4bf;       /* old names, now holding teal */
+    --purple-light: #5eead4;
+    --purple-pale: #ccfbf1;
+    --text: #e6edf7;
+    --muted: #a8b5c9;
+    --border: #263755;
+}
+
+body { background: var(--bg); }
+body::before { display: none; }
+header { background: rgba(11, 18, 32, 0.92); }
+h1, h2, h3, .logo { font-family: "Space Grotesk", "Segoe UI", sans-serif; }
+.logo { text-decoration: none; }
+
+.hero { background: var(--bg); text-align: left; }
+.hero::before, .hero::after { display: none; }
+.hero-content { width: min(100%, 1040px); }
+.hero-desc { margin-left: 0; }
+.hero-buttons { justify-content: flex-start; }
+.profile-photo { background: var(--surface); box-shadow: none; }
+
+@media (min-width: 769px) {
+    .hero-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        column-gap: 4rem;
+        align-content: center;
+    }
+    .hero-content > * { grid-column: 1; }
+    .hero-content > .profile-img-container {
+        grid-column: 2;
+        grid-row: 1 / span 5;
+        align-self: center;
+        margin: 0;
+    }
+    .profile-photo { width: 300px; height: 340px; border-radius: 24px; }
+}
+
+@media (max-width: 768px) {
+    .hero { text-align: center; }
+    .hero-desc { margin-left: auto; }
+    .hero-buttons { justify-content: center; }
+    nav { flex-direction: column; gap: .5rem; }
+    .nav-links { display: flex; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+}
+
+.btn { background: var(--purple-light); color: var(--bg); box-shadow: none; }
+.btn:hover { box-shadow: 0 8px 22px rgba(45, 212, 191, 0.25); }
+.btn.secondary { background: transparent; color: var(--text); }
+
+.timeline { border-left-color: var(--purple); }
+.timeline-item::before { box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2); }
+.status-tag { background: rgba(45, 212, 191, 0.1); }
+
+.project-card:hover, .lab-card:hover, .info-card:hover, .certificate-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--purple-light);
+    box-shadow: var(--shadow);
+}
+.certificate-card, .certificate-modal-content { background: var(--surface); border-color: var(--border); }
+.certificate-preview, .pdf-preview { background: var(--bg-soft); border-color: var(--border); }
+.certificate-category, .pdf-preview span, .close-modal { color: var(--purple-light); }
+.pdf-preview, .pdf-preview p, .modal-header h3, .certificate-info h3 { color: var(--text); }
+.modal-header { border-color: var(--border); }
+.view-certificate { border-color: var(--purple-light); background: transparent; color: var(--purple-light); }
+.view-certificate:hover { background: var(--purple-light); color: var(--bg); }
+#contact .email-link { color: var(--purple-light) !important; }
+
+/* remove the last lilac text colours */
+.hero h2, .skill-pill, .social-links a, #about > p:not(.section-desc) { color: var(--text); }
+#contact label { color: var(--muted) !important; }
+footer { color: var(--muted); background: var(--bg); }
+::selection { background: rgba(45, 212, 191, 0.35); }

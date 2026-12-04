@@ -51,9 +51,9 @@ document.addEventListener("DOMContentLoaded", function () {
         navLinks.forEach(function (link) {
 
             if (link.getAttribute("href") === "#" + current) {
-                link.style.color = "#c084fc";
+                link.style.color = "#5eead4";
             } else {
-                link.style.color = "#94a3b8";
+                link.style.color = "#a8b5c9";
             }
 
         });
@@ -77,8 +77,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const statusDiv = document.getElementById("formStatus");
 
 
-            const email = emailInput.value.trim();
-            const message = messageInput.value.trim();
+            emailInput.value = emailInput.value.trim();
+            messageInput.value = messageInput.value.trim();
 
 
             submitBtn.disabled = true;
@@ -89,47 +89,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
             try {
 
-                const response = await fetch(
-                    "/send-message",
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            email: email,
-                            message: message
-                        })
-                    }
-                );
-
-
-                const data = await response.json();
-
+                const response = await fetch("/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams(new FormData(contactForm)).toString()
+                });
 
                 statusDiv.style.display = "block";
 
-
-                if (response.ok && data.success) {
-
+                if (response.ok) {
                     statusDiv.style.color = "#4ade80";
-
-                    statusDiv.textContent =
-                        "✓ Message sent successfully!";
-
+                    statusDiv.textContent = "✓ Message sent successfully!";
                     contactForm.reset();
-
                 } else {
-
                     statusDiv.style.color = "#f87171";
-
-                    statusDiv.textContent =
-                        "✕ " + (data.error || "Failed to send message.");
-
+                    statusDiv.textContent = "✕ Failed to send message.";
                 }
-
 
             } catch (error) {
 
@@ -140,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 statusDiv.style.color = "#f87171";
 
                 statusDiv.textContent =
-                    "✕ Network error. Is the Python backend server running?";
+                    "✕ Network error. Please try again.";
 
             }
 
